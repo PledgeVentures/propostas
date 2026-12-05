@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pledge — Proposta JPM LLC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            pledge: {
+              navy: '#0B1B34',
+              deep: '#102647',
+              slate: '#1E293B',
+              gold: '#C69749',
+              goldLight: '#F7EFE0',
+              emerald: '#059669',
+              emeraldLight: '#ECFDF5',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #0F172A;
+      background-color: #F1F5F9;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    }
+
+    /* Range slider styling for Complexity Dial */
+    input[type="range"].pledge-dial {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: #334155;
+      outline: none;
+    }
+    input[type="range"].pledge-dial::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #C69749;
+      border: 2px solid #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+    input[type="range"].pledge-dial::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #C69749;
+      border: 2px solid #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 10mm 12mm;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        font-size: 11px !important;
+      }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      #proposalSheet {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+      }
+      .print-avoid-break {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .print-tight {
+        padding-top: 1.15rem !important;
+        padding-bottom: 1.15rem !important;
+      }
+      .print-grid-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 0.65rem !important;
+      }
+      .print-grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0.85rem !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pledge-gold/20 selection:text-pledge-navy">
+
+  <!-- Consultant Top Toolbar (Hidden on Print) -->
+  <header id="consultantToolbar" class="no-print sticky top-0 z-40 bg-pledge-navy/95 backdrop-blur border-b border-white/10 text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- Exact Monochrome Pledge Logo SVG -->
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-white/10 border border-white/15 shrink-0 p-1">
+          <svg class="w-full h-full text-white" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+            <rect x="69" y="5" width="26" height="26" />
+            <rect x="37" y="37" width="26" height="26" />
+            <rect x="69" y="37" width="26" height="26" />
+            <rect x="5" y="69" width="26" height="26" />
+            <rect x="37" y="69" width="26" height="26" />
+            <polygon points="82,66.5 85.8,76.8 96.8,77.1 88.1,83.8 91.2,94.4 82,88.1 72.8,94.4 75.9,83.8 67.2,77.1 78.2,76.8" />
+          </svg>
+        </span>
+        <div class="truncate flex items-center gap-2">
+          <span class="font-display font-bold text-sm tracking-tight">Pledge Studio</span>
+          <span id="toolbarComplexityPill" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-white/10 text-pledge-gold border border-white/10">
+            Nível 2 · Direto
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btnToggleEditor" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/20 text-white border border-white/15 transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>Customizar</span>
+        </button>
+        <button id="btnClientPreview" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/20 text-slate-100 border border-white/15 transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>Prévia Cliente</span>
+        </button>
+        <button id="btnCopyClientLink" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-pledge-emerald hover:bg-[#047857] text-white shadow-sm transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span>Copiar Link Cliente</span>
+        </button>
+        <button id="btnPrintPdf" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-pledge-gold hover:bg-[#b5863a] text-pledge-navy shadow-sm transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+          <span class="hidden sm:inline">PDF Limpo</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Return Button when in Client Preview Mode -->
+  <button id="btnExitPreview" type="button" class="no-print hidden fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-pledge-navy text-white text-xs font-semibold shadow-xl border border-white/15 hover:bg-pledge-deep transition">
+    <svg class="w-4 h-4 text-pledge-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    <span>Modo Consultor</span>
+  </button>
+
+  <!-- Collapsible Consultant Drawer (Hidden on Print) -->
+  <aside id="consultantDrawer" class="no-print hidden bg-slate-900 text-slate-100 border-b border-slate-700/80 shadow-inner">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+      <!-- Top Row: Complexity Dial (4 levels) -->
+      <div class="bg-slate-800/80 rounded-xl p-4 border border-pledge-gold/30">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-pledge-gold">Dial de Profundidade da Proposta</p>
+            <p id="complexityHint" class="text-xs text-slate-300 mt-0.5">Nível 2 (Direto) — leitura enxuta e madura, sem jargões fiscais.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btnResetDefaults" type="button" class="text-xs font-medium text-slate-300 hover:text-white px-2.5 py-1 rounded border border-slate-700 hover:border-slate-500 transition">
+              Restaurar Padrões
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <input id="inputComplexity" type="range" min="1" max="4" step="1" value="2" class="pledge-dial w-full" aria-label="Nível de profundidade da proposta" />
+          <div class="grid grid-cols-4 text-[11px] text-slate-400 font-medium">
+            <button type="button" data-set-level="1" class="text-left hover:text-white transition">1 · Essencial</button>
+            <button type="button" data-set-level="2" class="text-center hover:text-white transition">2 · Direto</button>
+            <button type="button" data-set-level="3" class="text-center hover:text-white transition">3 · Consultivo</button>
+            <button type="button" data-set-level="4" class="text-right hover:text-white transition">4 · Completo</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: 3 Columns -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Col 1: Client & WhatsApp -->
+        <div class="space-y-3 bg-slate-800/60 p-4 rounded-xl border border-slate-700/60">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-pledge-gold">Cliente &amp; Contato</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="inputClientName" class="block text-xs text-slate-300 mb-1">Cliente</label>
+              <input id="inputClientName" type="text" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-pledge-gold" />
+            </div>
+            <div>
+              <label for="inputEntityName" class="block text-xs text-slate-300 mb-1">Entidade (LLC)</label>
+              <input id="inputEntityName" type="text" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-pledge-gold" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="inputDate" class="block text-xs text-slate-300 mb-1">Data</label>
+              <input id="inputDate" type="text" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-pledge-gold" />
+            </div>
+            <div>
+              <label for="inputUsdBrl" class="block text-xs text-slate-300 mb-1">USD / BRL</label>
+              <input id="inputUsdBrl" type="number" step="0.0001" min="1" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-pledge-gold" />
+            </div>
+          </div>
+          <div>
+            <label for="inputWhatsapp" class="block text-xs text-slate-300 mb-1">WhatsApp de Retorno (somente números c/ DDI)</label>
+            <input id="inputWhatsapp" type="text" placeholder="5519981819846" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-pledge-gold" />
+          </div>
+        </div>
+
+        <!-- Col 2: Pricing -->
+        <div class="space-y-3 bg-slate-800/60 p-4 rounded-xl border border-slate-700/60">
+          <div class="flex items-center justify-between">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-pledge-gold">Investimento (USD)</p>
+            <span class="text-[11px] text-slate-400">750 – 950</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="inputPriceNM" class="block text-xs text-slate-300 mb-1">Novo México</label>
+              <input id="inputPriceNM" type="number" min="0" step="10" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-pledge-gold" />
+            </div>
+            <div>
+              <label for="inputPriceWY" class="block text-xs text-slate-300 mb-1">Wyoming</label>
+              <input id="inputPriceWY" type="number" min="0" step="10" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-pledge-gold" />
+            </div>
+            <div>
+              <label for="inputPriceFL" class="block text-xs text-slate-300 mb-1">Flórida</label>
+              <input id="inputPriceFL" type="number" min="0" step="10" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-pledge-gold" />
+            </div>
+            <div>
+              <label for="inputPriceDE" class="block text-xs text-pledge-gold font-medium mb-1">Delaware ★</label>
+              <input id="inputPriceDE" type="number" min="0" step="10" class="w-full rounded-lg bg-slate-900 border border-pledge-gold/60 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-pledge-gold" />
+            </div>
+          </div>
+          <div class="pt-2 border-t border-slate-700/70">
+            <label for="inputPhase2Brl" class="block text-xs text-slate-300 mb-1">Fase 2 — Subsidiária BR (R$, fluxo futuro)</label>
+            <input id="inputPhase2Brl" type="number" min="0" step="1" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-pledge-gold" />
+          </div>
+        </div>
+
+        <!-- Col 3: Toggles -->
+        <div class="space-y-3 bg-slate-800/60 p-4 rounded-xl border border-slate-700/60 flex flex-col justify-between">
+          <div class="space-y-3">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-pledge-gold">Visibilidade</p>
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input id="toggleShowBrl" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-pledge-gold focus:ring-pledge-gold" />
+              <span class="text-xs text-slate-200">Mostrar conversão em Reais (R$)</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input id="toggleShowPhase2" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-pledge-gold focus:ring-pledge-gold" />
+              <span class="text-xs text-slate-200">Exibir Fase 2 (Ponte Brasil XP/C6)</span>
+            </label>
+          </div>
+
+          <div class="pt-2 border-t border-slate-700/70 space-y-2.5">
+            <div>
+              <label for="selectPhase2Status" class="block text-xs text-slate-300 mb-1">Padrão da Fase 2</label>
+              <select id="selectPhase2Status" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-pledge-gold">
+                <option value="future">Deixar para Fase 2 (sob demanda)</option>
+                <option value="included">Incluir no plano integrado</option>
+              </select>
+            </div>
+            <div>
+              <label for="inputBaseUrl" class="block text-xs text-slate-300 mb-1">URL GitHub Pages (opcional p/ link)</label>
+              <input id="inputBaseUrl" type="url" placeholder="Automático quando publicado" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-pledge-gold" />
+              <p class="text-[10px] text-slate-400 mt-1">Acesse seu site com <code class="text-pledge-gold">?studio=1</code> para abrir este painel.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="no-print hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-pledge-navy text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg border border-pledge-gold/40"></div>
+
+  <!-- =========================================================
+       MAIN PROPOSAL DOCUMENT (Client View & Print A4 Target)
+       ========================================================= -->
+  <main class="py-5 sm:py-9 px-3 sm:px-6 print:p-0">
+    <article id="proposalSheet" class="max-w-5xl mx-auto bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden">
+
+      <!-- BLOCO 1: CAPA EXECUTIVA -->
+      <section class="relative bg-gradient-to-br from-pledge-navy via-[#0E2240] to-[#132C52] text-white px-6 sm:px-10 py-7 sm:py-9 print-avoid-break">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-pledge-gold/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+
+        <div class="relative z-10">
+          <!-- Brand Header -->
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-white/10">
+            <div class="flex items-center gap-3.5">
+              <!-- Exact Monochrome Pledge Logo SVG -->
+              <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center p-2">
+                <svg class="w-full h-full text-white" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+                  <rect x="69" y="5" width="26" height="26" />
+                  <rect x="37" y="37" width="26" height="26" />
+                  <rect x="69" y="37" width="26" height="26" />
+                  <rect x="5" y="69" width="26" height="26" />
+                  <rect x="37" y="69" width="26" height="26" />
+                  <polygon points="82,66.5 85.8,76.8 96.8,77.1 88.1,83.8 91.2,94.4 82,88.1 72.8,94.4 75.9,83.8 67.2,77.1 78.2,76.8" />
+                </svg>
+              </div>
+              <div>
+                <div class="font-display font-extrabold text-base tracking-[0.14em] uppercase text-white leading-none">PLEDGE</div>
+                <div class="text-[10px] tracking-[0.2em] uppercase text-pledge-gold font-medium mt-1">Business Consulting</div>
+              </div>
+            </div>
+
+            <div class="text-left sm:text-right text-xs text-slate-300 space-y-0.5">
+              <div>Para <strong class="text-white" data-bind="clientName">João Pedro</strong></div>
+              <div class="text-slate-400" data-bind="proposalDate">05/12/2026</div>
+            </div>
+          </div>
+
+          <!-- Dynamic Hero Title & Copy -->
+          <div class="max-w-2xl">
+            <h1 id="heroTitle" class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight text-white">
+              Sua LLC nos Estados Unidos — <span class="text-pledge-gold" data-bind="entityName">JPM LLC</span>
+            </h1>
+            <p class="mt-1.5 text-[11px] sm:text-xs text-slate-300/80">
+              *<span class="text-pledge-gold/90 font-medium" data-bind="entityName">JPM LLC</span> é um nome simulado provisório da sua PJ americana até definirmos a razão social definitiva.
+            </p>
+            <p id="heroSubtitle" class="mt-3 text-sm sm:text-base text-slate-200/90 leading-relaxed"></p>
+          </div>
+
+          <!-- Optional Highlights Strip (shown at Level 3 & 4) -->
+          <div id="heroHighlights" class="hidden mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 pt-5 border-t border-white/10"></div>
+        </div>
+      </section>
+
+      <!-- BLOCO 2: SOLUÇÃO EM 2 FASES -->
+      <section class="px-6 sm:px-10 py-7 sm:py-8 border-b border-slate-100 print-avoid-break print-tight">
+        <div class="mb-5">
+          <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-pledge-gold">Escopo</span>
+          <h2 class="font-display text-lg sm:text-xl font-bold text-pledge-navy mt-0.5">Solução em 2 Fases</h2>
+        </div>
+
+        <div id="phasesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 print-grid-2">
+          <!-- Fase 1 -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-full bg-pledge-navy text-white text-[11px] font-semibold">Fase 1 · Start</span>
+              <span class="text-[11px] font-semibold text-pledge-emerald">Base EUA</span>
+            </div>
+            <h3 class="font-display text-base font-bold text-pledge-navy">Operação Americana</h3>
+            <ul id="phase1List" class="mt-3 space-y-2 text-xs sm:text-sm text-slate-700"></ul>
+          </div>
+
+          <!-- Fase 2 -->
+          <div id="phase2Card" class="rounded-2xl border border-slate-200 bg-white p-5">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-full bg-pledge-goldLight text-[#8A6320] text-[11px] font-semibold border border-pledge-gold/30">Fase 2 · Opcional</span>
+              <span class="text-[11px] font-medium text-slate-400">Sob demanda</span>
+            </div>
+            <h3 class="font-display text-base font-bold text-pledge-navy">Ponte Brasil &amp; Escala Bilateral</h3>
+            <ul id="phase2List" class="mt-3 space-y-2 text-xs sm:text-sm text-slate-700"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- BLOCO 3: JURISDIÇÕES -->
+      <section class="px-6 sm:px-10 py-7 sm:py-8 bg-slate-50/50 border-b border-slate-100 print-tight">
+        <div class="flex flex-wrap items-end justify-between gap-2 mb-5">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-pledge-gold">Escolha o Estado</span>
+            <h2 class="font-display text-lg sm:text-xl font-bold text-pledge-navy mt-0.5">Jurisdições Disponíveis</h2>
+          </div>
+          <p class="no-print text-xs text-slate-500">Selecione uma opção para simular prazo e valor.</p>
+        </div>
+
+        <div id="jurisdictionCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 print-grid-4"></div>
+
+        <!-- Delaware Upsell Callout (Adapts density by complexity level) -->
+        <div id="delawareCallout" class="mt-5 rounded-2xl bg-pledge-navy text-white p-5 border border-pledge-gold/30 print-avoid-break"></div>
+      </section>
+
+      <!-- BLOCO 4: TIMELINE -->
+      <section class="px-6 sm:px-10 py-7 sm:py-8 border-b border-slate-100 print-avoid-break print-tight">
+        <div class="flex flex-wrap items-end justify-between gap-2 mb-5">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-pledge-gold">Cronograma</span>
+            <h2 class="font-display text-lg sm:text-xl font-bold text-pledge-navy mt-0.5">
+              Como funciona — <span id="timelineStateLabel" class="text-pledge-emerald">Delaware</span>
+            </h2>
+          </div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 border border-slate-200 text-xs text-slate-700">
+            <span>Total Fase 1:</span>
+            <strong id="timelineTotalDuration" class="text-pledge-navy">~30 a 36 dias</strong>
+          </div>
+        </div>
+
+        <div id="timelineContainer" class="grid grid-cols-1 md:grid-cols-4 gap-3.5 print-grid-4"></div>
+      </section>
+
+      <!-- BLOCO 5: RESUMO & CTA WHATSAPP -->
+      <section class="px-6 sm:px-10 py-7 sm:py-9 bg-white print-avoid-break print-tight">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- Summary Card -->
+          <div class="lg:col-span-7 rounded-2xl border-2 border-pledge-navy/15 bg-slate-50/70 p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-pledge-gold">Sua Configuração</span>
+                  <h2 class="font-display text-lg font-bold text-pledge-navy">Resumo do Investimento</h2>
+                </div>
+                <span id="summaryStateBadge" class="px-3 py-1 rounded-full bg-pledge-navy text-white text-xs font-semibold">
+                  ★ Delaware
+                </span>
+              </div>
+
+              <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-3">
+                <div class="flex items-baseline justify-between gap-4 pb-3 border-b border-slate-100">
+                  <div>
+                    <div class="text-sm font-semibold text-slate-900">Fase 1 — <span id="summaryEntityName">JPM LLC</span> <span class="text-[11px] font-normal text-slate-400">(nome provisório)</span></div>
+                    <div class="text-xs text-slate-500 mt-0.5">LLC + EIN + Conta USD + Cartão + Stripe &amp; Invoices</div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div id="summaryPriceUsd" class="font-display text-2xl sm:text-3xl font-extrabold text-pledge-navy">US$ 950</div>
+                    <div id="summaryPriceBrlWrap" class="text-xs font-semibold text-pledge-emerald mt-0.5">
+                      ≈ <span id="summaryPriceBrl">R$ 5.417,00</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Payment Conditions Selector (50% + 3x vs 10% OFF cash) -->
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Condição de Pagamento</span>
+                    <span class="no-print text-[11px] text-slate-400">Escolha sua preferência</span>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button id="btnPayInstallments" type="button" class="text-left rounded-xl p-3 border transition">
+                      <div class="flex items-center justify-between gap-1.5">
+                        <span class="text-xs font-bold text-pledge-navy">50% entrada + até 3x</span>
+                        <span id="dotPayInstallments" class="w-3.5 h-3.5 rounded-full border border-slate-300 shrink-0"></span>
+                      </div>
+                      <div id="payInstallmentsDetail" class="text-[11px] text-slate-600 mt-1 leading-snug"></div>
+                    </button>
+                    <button id="btnPayCash" type="button" class="text-left rounded-xl p-3 border transition">
+                      <div class="flex items-center justify-between gap-1.5">
+                        <span class="text-xs font-bold text-pledge-navy">À vista <span class="ml-1 px-1.5 py-0.5 rounded bg-pledge-emeraldLight text-pledge-emerald text-[10px] font-bold">10% OFF</span></span>
+                        <span id="dotPayCash" class="w-3.5 h-3.5 rounded-full border border-slate-300 shrink-0"></span>
+                      </div>
+                      <div id="payCashDetail" class="text-[11px] text-slate-600 mt-1 leading-snug"></div>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
+                  <div class="bg-pledge-emeraldLight/60 rounded-xl p-3 border border-pledge-emerald/35">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-slate-600 font-medium">Taxa anual estatal</span>
+                      <span class="px-1.5 py-0.5 rounded bg-pledge-emerald text-white text-[10px] font-bold uppercase tracking-wide">Só em 2027</span>
+                    </div>
+                    <div id="summaryAnnualFee" class="font-bold text-slate-900 mt-1">US$ 300 / ano</div>
+                    <div class="mt-1.5 text-[11px] font-semibold text-pledge-emerald leading-snug">
+                      Paga somente entre maio e dezembro de 2027 (dependendo do estado) — não entra no pagamento inicial.
+                    </div>
+                  </div>
+                  <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 flex flex-col justify-center">
+                    <div class="text-slate-500">Formação da LLC</div>
+                    <div id="summaryFormationTime" class="font-bold text-slate-900 mt-1 text-sm">Até 21 dias</div>
+                  </div>
+                </div>
+
+                <!-- Interactive Phase 2 choice & Future Cashflow block -->
+                <div id="summaryPhase2Row" class="pt-3 border-t border-slate-100 space-y-2 text-xs">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-slate-700 font-medium">Fase 2 — Subsidiária BR (fluxo futuro):</span>
+                    <div class="no-print inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200">
+                      <button id="btnPhase2Future" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold transition">Depois</button>
+                      <button id="btnPhase2Included" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold transition">Quero prever</button>
+                    </div>
+                    <span id="summaryPhase2PrintBadge" class="hidden print-only font-semibold text-pledge-navy"></span>
+                  </div>
+                  <div id="summaryPhase2FutureBox" class="rounded-lg bg-pledge-goldLight/40 border border-pledge-gold/30 px-3 py-2 text-[11px] text-slate-700 leading-snug">
+                    <strong class="text-pledge-navy">Fluxo futuro (não soma ao total acima):</strong> +45 dias corridos após a LLC operacional · <strong id="summaryPhase2PriceBrl" class="text-pledge-navy">R$ 2.379,00</strong> + custos de tradução juramentada. Pagamento inicia somente quando a LLC americana estiver ativa (mesma condição: 50% + até 3x ou 10% off à vista).
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="exchangeRateFoot" class="mt-3 text-[11px] text-slate-500">
+              Cotação de referência: <strong id="footerRateText" class="text-slate-700">US$ 1 = R$ 5,7021</strong>.
+            </div>
+          </div>
+
+          <!-- WhatsApp Decision CTA Card -->
+          <div class="lg:col-span-5 rounded-2xl bg-pledge-navy text-white p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-pledge-gold">Próximo Passo</span>
+              <h3 class="font-display text-lg font-bold text-white mt-0.5">Fechou a configuração?</h3>
+              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                Envie o estado escolhido e sua preferência da Fase 2 direto no WhatsApp para iniciarmos a abertura da <span data-bind="entityName">JPM LLC</span>.
+              </p>
+
+              <!-- Interactive CTA Buttons (Web) -->
+              <div class="no-print mt-5 space-y-2.5">
+                <a id="btnSendWhatsApp" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-pledge-emerald hover:bg-[#047857] text-white font-semibold text-sm shadow-lg transition">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.34.14 11.92c0 2.1.55 4.15 1.59 5.95L0 24l6.3-1.65a11.88 11.88 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42ZM12.07 21.8h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.52-5.25c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.47-4.45 9.88-9.9 9.88Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+                  </svg>
+                  <span>Enviar escolha no WhatsApp</span>
+                </a>
+                <button id="btnCopySummary" type="button" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-medium border border-white/10 transition">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                  <span>Copiar resumo da configuração</span>
+                </button>
+              </div>
+
+              <!-- Print-only Contact Fallback -->
+              <div class="hidden print-only mt-4 p-3 rounded-xl bg-white/10 border border-white/15 text-xs">
+                <div class="text-pledge-gold font-semibold">Aprovação via WhatsApp</div>
+                <div id="printWhatsappDisplay" class="text-white font-medium mt-0.5">+55 (19) 98181-9846</div>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-white/15 flex items-center justify-between text-[11px] text-slate-300">
+              <span>Pledge Business Consulting</span>
+              <span class="text-pledge-gold font-semibold">Validade: 15 dias</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'pledge_proposal_studio_v3';
+
+      const DEFAULTS = {
+        clientName: 'João Pedro',
+        entityName: 'JPM LLC',
+        proposalDate: '05/12/2026',
+        usdBrl: 5.7021,
+        phase2Brl: 2379,
+        whatsappNumber: '5519981819846',
+        publicBaseUrl: '',
+        complexity: 2, // 1: Essencial, 2: Direto (default), 3: Consultivo, 4: Completo
+        selectedState: 'DE',
+        paymentMethod: 'installments', // 'installments' (50% + 3x) | 'cash' (10% off)
+        showBrl: true,
+        showPhase2: true,
+        phase2Status: 'future',
+        prices: {
+          NM: 750,
+          WY: 820,
+          FL: 890,
+          DE: 950
+        }
+      };
+
+      const LEVEL_META = {
+        1: { label: 'Nível 1 · Essencial', hint: 'Nível 1 (Essencial) — ultra-enxuto (~20% do texto), só o indispensável para decidir.' },
+        2: { label: 'Nível 2 · Direto', hint: 'Nível 2 (Direto) — leitura limpa e madura (~30% do texto), sem jargões fiscais.' },
+        3: { label: 'Nível 3 · Consultivo', hint: 'Nível 3 (Consultivo) — inclui argumentos estratégicos de Delaware e entregáveis claros.' },
+        4: { label: 'Nível 4 · Completo', hint: 'Nível 4 (Completo) — inclui detalhamento técnico (Commercial Invoices, W-8BEN-E/W-9, Court of Chancery).' }
+      };
+
+      const JURISDICTIONS = [
+        {
+          code: 'NM',
+          name: 'Novo México',
+          badge: 'Entrada Ágil',
+          recommended: false,
+          formationTime: '< 7 dias',
+          stage1Time: '< 7 dias',
+          stage2Time: '5–10 dias',
+          stage3Time: '5–7 dias',
+          totalDuration: '~15 a 22 dias',
+          annualFeeShort: 'US$ 0 / ano',
+          annualFeeDetail: 'Sem Annual Report',
+          profileByLevel: {
+            1: 'Menor custo de entrada e zero taxa anual.',
+            2: 'Operação enxuta, custo recorrente zero e alta privacidade.',
+            3: 'Ideal para começar rápido com custo anual zero e privacidade societária.',
+            4: 'Validação rápida de operação enxuta, prestação de serviços com custo recorrente mínimo e alta privacidade.'
+          }
+        },
+        {
+          code: 'WY',
+          name: 'Wyoming',
+          badge: 'Privacidade',
+          recommended: false,
+          formationTime: '< 7 dias',
+          stage1Time: '< 7 dias',
+          stage2Time: '5–10 dias',
+          stage3Time: '5–7 dias',
+          totalDuration: '~15 a 22 dias',
+          annualFeeShort: 'US$ 60 / ano',
+          annualFeeDetail: 'Annual Report mínimo',
+          profileByLevel: {
+            1: 'Forte proteção patrimonial e baixa taxa anual.',
+            2: 'Equilíbrio entre privacidade, proteção patrimonial e custo baixo.',
+            3: 'Proteção patrimonial robusta, zero imposto estadual e privacidade societária.',
+            4: 'Proteção patrimonial robusta, zero imposto de renda estadual e forte privacidade societária para ativos digitais.'
+          }
+        },
+        {
+          code: 'FL',
+          name: 'Flórida',
+          badge: 'LatAm & Comércio',
+          recommended: false,
+          formationTime: '7–14 dias',
+          stage1Time: '7–14 dias',
+          stage2Time: '5–10 dias',
+          stage3Time: '5–7 dias',
+          totalDuration: '~20 a 28 dias',
+          annualFeeShort: 'US$ 138,75 / ano',
+          annualFeeDetail: 'Annual Report',
+          profileByLevel: {
+            1: 'Operação comercial tradicional Brasil–EUA.',
+            2: 'Boa opção para negócios com trânsito comercial na Flórida.',
+            3: 'Indicada para operações bilaterais Brasil–EUA ou presença comercial na Flórida.',
+            4: 'Empresas com forte trânsito físico/comercial na Flórida ou operação bilateral Brasil–EUA tradicional.'
+          }
+        },
+        {
+          code: 'DE',
+          name: 'Delaware',
+          badge: 'Recomendado',
+          recommended: true,
+          formationTime: 'Até 21 dias',
+          stage1Time: 'Até 21 dias',
+          stage2Time: '7–10 dias',
+          stage3Time: '5–7 dias',
+          totalDuration: '~30 a 36 dias',
+          annualFeeShort: 'US$ 300 / ano',
+          annualFeeDetail: 'Franchise Tax fixa',
+          profileByLevel: {
+            1: 'Padrão-ouro nos EUA para empresas digitais e escala.',
+            2: 'Mais credibilidade em contratos B2B e pronta para crescer ou captar.',
+            3: 'Padrão-ouro para empresas digitais: alta credibilidade B2B e pronta para investidores.',
+            4: 'Padrão-ouro para empresas digitais e startups: +65% Fortune 500, Court of Chancery e pronta para Delaware Flip.'
+          }
+        }
+      ];
+
+      function structuredCloneSafe(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredCloneSafe(DEFAULTS);
+          const parsed = JSON.parse(raw);
+          return {
+            ...structuredCloneSafe(DEFAULTS),
+            ...parsed,
+            prices: { ...DEFAULTS.prices, ...(parsed.prices || {}) }
+          };
+        } catch (err) {
+          return structuredCloneSafe(DEFAULTS);
+        }
+      }
+
+      function encodeProposalPayload(s) {
+        const compact = {
+          c: s.clientName,
+          e: s.entityName,
+          d: s.proposalDate,
+          r: s.usdBrl,
+          p2: s.phase2Brl,
+          w: s.whatsappNumber,
+          l: s.complexity,
+          s: s.selectedState,
+          m: s.paymentMethod,
+          b: s.showBrl ? 1 : 0,
+          v2: s.showPhase2 ? 1 : 0,
+          f2: s.phase2Status,
+          pr: [s.prices.NM, s.prices.WY, s.prices.FL, s.prices.DE]
+        };
+        const json = JSON.stringify(compact);
+        const bytes = unescape(encodeURIComponent(json));
+        return btoa(bytes).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      function decodeProposalPayload(token) {
+        try {
+          let b64 = String(token || '').replace(/-/g, '+').replace(/_/g, '/');
+          while (b64.length % 4) b64 += '=';
+          const json = decodeURIComponent(escape(atob(b64)));
+          const p = JSON.parse(json);
+          const merged = structuredCloneSafe(DEFAULTS);
+          if (typeof p.c === 'string') merged.clientName = p.c;
+          if (typeof p.e === 'string') merged.entityName = p.e;
+          if (typeof p.d === 'string') merged.proposalDate = p.d;
+          if (Number.isFinite(Number(p.r)) && Number(p.r) > 0) merged.usdBrl = Number(p.r);
+          if (Number.isFinite(Number(p.p2)) && Number(p.p2) >= 0) merged.phase2Brl = Number(p.p2);
+          if (typeof p.w === 'string') merged.whatsappNumber = p.w;
+          if (Number.isFinite(Number(p.l))) merged.complexity = Math.min(4, Math.max(1, Number(p.l)));
+          if (['NM', 'WY', 'FL', 'DE'].includes(p.s)) merged.selectedState = p.s;
+          if (['installments', 'cash'].includes(p.m)) merged.paymentMethod = p.m;
+          if (p.b !== undefined) merged.showBrl = Boolean(p.b);
+          if (p.v2 !== undefined) merged.showPhase2 = Boolean(p.v2);
+          if (['future', 'included'].includes(p.f2)) merged.phase2Status = p.f2;
+          if (Array.isArray(p.pr) && p.pr.length === 4) {
+            merged.prices = {
+              NM: Number(p.pr[0]) || 0,
+              WY: Number(p.pr[1]) || 0,
+              FL: Number(p.pr[2]) || 0,
+              DE: Number(p.pr[3]) || 0
+            };
+          }
+          return merged;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function detectStudioMode() {
+        const searchParams = new URLSearchParams(window.location.search);
+        const hashStr = (window.location.hash || '').toLowerCase();
+        const hasStudioFlag =
+          searchParams.get('studio') === '1' ||
+          searchParams.get('studio') === 'true' ||
+          hashStr === '#studio';
+        const hasClientPayload = searchParams.has('p');
+
+        if (hasStudioFlag) return true;
+        if (hasClientPayload) return false;
+
+        // When hosted on public HTTP/HTTPS (e.g. GitHub Pages) without ?studio=1, default to clean customer-facing mode.
+        // In local file://, localhost, or sandboxed preview (about:srcdoc), keep Studio visible for editing.
+        const proto = window.location.protocol;
+        const host = window.location.hostname;
+        let isInIframe = false;
+        try { isInIframe = window.self !== window.top; } catch (e) { isInIframe = true; }
+        const isLocalOrSandbox =
+          isInIframe ||
+          (proto !== 'http:' && proto !== 'https:') ||
+          host === 'localhost' ||
+          host === '127.0.0.1' ||
+          host === '';
+
+        return isLocalOrSandbox;
+      }
+
+      const IS_STUDIO_MODE = detectStudioMode();
+
+      function initState() {
+        const searchParams = new URLSearchParams(window.location.search);
+        const token = searchParams.get('p');
+        if (token) {
+          const decoded = decodeProposalPayload(token);
+          if (decoded) return decoded;
+        }
+        return loadState();
+      }
+
+      function saveState(s) {
+        if (!IS_STUDIO_MODE) return;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+        } catch (err) {
+          // Ignore storage errors
+        }
+      }
+
+      function formatUSD(val) {
+        const num = Number(val);
+        if (!Number.isFinite(num)) return 'US$ 0';
+        return 'US$ ' + num.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+      }
+
+      function formatUSDExact(val) {
+        const num = Number(val);
+        if (!Number.isFinite(num)) return 'US$ 0,00';
+        return 'US$ ' + num.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function formatBRLDirect(brlVal) {
+        const num = Number(brlVal);
+        if (!Number.isFinite(num)) return 'R$ 0,00';
+        return 'R$ ' + num.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function formatBRL(usdVal, rate) {
+        const u = Number(usdVal);
+        const r = Number(rate);
+        if (!Number.isFinite(u) || !Number.isFinite(r) || r <= 0) return 'R$ 0,00';
+        return formatBRLDirect(u * r);
+      }
+
+      function formatRate(rate) {
+        const r = Number(rate);
+        if (!Number.isFinite(r) || r <= 0) return '5,7021';
+        return r.toLocaleString('pt-BR', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+      }
+
+      function cleanPhone(raw) {
+        return String(raw || '').replace(/\D/g, '') || '5519981819846';
+      }
+
+      function formatPhonePretty(raw) {
+        const d = cleanPhone(raw);
+        if (d.length === 13 && d.startsWith('55')) {
+          return `+55 (${d.slice(2, 4)}) ${d.slice(4, 9)}-${d.slice(9)}`;
+        }
+        return '+' + d;
+      }
+
+      let state = initState();
+      let toastTimer = null;
+
+      const els = {
+        toolbar: document.getElementById('consultantToolbar'),
+        toolbarComplexityPill: document.getElementById('toolbarComplexityPill'),
+        drawer: document.getElementById('consultantDrawer'),
+        btnToggleEditor: document.getElementById('btnToggleEditor'),
+        btnClientPreview: document.getElementById('btnClientPreview'),
+        btnExitPreview: document.getElementById('btnExitPreview'),
+        btnCopyClientLink: document.getElementById('btnCopyClientLink'),
+        btnPrintPdf: document.getElementById('btnPrintPdf'),
+        btnResetDefaults: document.getElementById('btnResetDefaults'),
+        toastBanner: document.getElementById('toastBanner'),
+
+        inputComplexity: document.getElementById('inputComplexity'),
+        complexityHint: document.getElementById('complexityHint'),
+        inputClientName: document.getElementById('inputClientName'),
+        inputEntityName: document.getElementById('inputEntityName'),
+        inputDate: document.getElementById('inputDate'),
+        inputUsdBrl: document.getElementById('inputUsdBrl'),
+        inputWhatsapp: document.getElementById('inputWhatsapp'),
+        inputPriceNM: document.getElementById('inputPriceNM'),
+        inputPriceWY: document.getElementById('inputPriceWY'),
+        inputPriceFL: document.getElementById('inputPriceFL'),
+        inputPriceDE: document.getElementById('inputPriceDE'),
+        inputPhase2Brl: document.getElementById('inputPhase2Brl'),
+        toggleShowBrl: document.getElementById('toggleShowBrl'),
+        toggleShowPhase2: document.getElementById('toggleShowPhase2'),
+        selectPhase2Status: document.getElementById('selectPhase2Status'),
+        inputBaseUrl: document.getElementById('inputBaseUrl'),
+
+        heroTitle: document.getElementById('heroTitle'),
+        heroSubtitle: document.getElementById('heroSubtitle'),
+        heroHighlights: document.getElementById('heroHighlights'),
+
+        phasesGrid: document.getElementById('phasesGrid'),
+        phase1List: document.getElementById('phase1List'),
+        phase2Card: document.getElementById('phase2Card'),
+        phase2List: document.getElementById('phase2List'),
+
+        jurisdictionCards: document.getElementById('jurisdictionCards'),
+        delawareCallout: document.getElementById('delawareCallout'),
+
+        timelineStateLabel: document.getElementById('timelineStateLabel'),
+        timelineTotalDuration: document.getElementById('timelineTotalDuration'),
+        timelineContainer: document.getElementById('timelineContainer'),
+
+        summaryStateBadge: document.getElementById('summaryStateBadge'),
+        summaryEntityName: document.getElementById('summaryEntityName'),
+        summaryPriceUsd: document.getElementById('summaryPriceUsd'),
+        summaryPriceBrlWrap: document.getElementById('summaryPriceBrlWrap'),
+        summaryPriceBrl: document.getElementById('summaryPriceBrl'),
+        btnPayInstallments: document.getElementById('btnPayInstallments'),
+        btnPayCash: document.getElementById('btnPayCash'),
+        dotPayInstallments: document.getElementById('dotPayInstallments'),
+        dotPayCash: document.getElementById('dotPayCash'),
+        payInstallmentsDetail: document.getElementById('payInstallmentsDetail'),
+        payCashDetail: document.getElementById('payCashDetail'),
+        summaryAnnualFee: document.getElementById('summaryAnnualFee'),
+        summaryFormationTime: document.getElementById('summaryFormationTime'),
+        summaryPhase2Row: document.getElementById('summaryPhase2Row'),
+        btnPhase2Future: document.getElementById('btnPhase2Future'),
+        btnPhase2Included: document.getElementById('btnPhase2Included'),
+        summaryPhase2PrintBadge: document.getElementById('summaryPhase2PrintBadge'),
+        summaryPhase2PriceBrl: document.getElementById('summaryPhase2PriceBrl'),
+        exchangeRateFoot: document.getElementById('exchangeRateFoot'),
+        footerRateText: document.getElementById('footerRateText'),
+        btnSendWhatsApp: document.getElementById('btnSendWhatsApp'),
+        btnCopySummary: document.getElementById('btnCopySummary'),
+        printWhatsappDisplay: document.getElementById('printWhatsappDisplay')
+      };
+
+      function showToast(msg) {
+        els.toastBanner.textContent = msg;
+        els.toastBanner.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toastBanner.classList.add('hidden'), 2600);
+      }
+
+      function syncInputsFromState() {
+        els.inputComplexity.value = state.complexity;
+        els.inputClientName.value = state.clientName;
+        els.inputEntityName.value = state.entityName;
+        els.inputDate.value = state.proposalDate;
+        els.inputUsdBrl.value = state.usdBrl;
+        els.inputWhatsapp.value = state.whatsappNumber;
+        els.inputPriceNM.value = state.prices.NM;
+        els.inputPriceWY.value = state.prices.WY;
+        els.inputPriceFL.value = state.prices.FL;
+        els.inputPriceDE.value = state.prices.DE;
+        els.inputPhase2Brl.value = state.phase2Brl;
+        els.toggleShowBrl.checked = Boolean(state.showBrl);
+        els.toggleShowPhase2.checked = Boolean(state.showPhase2);
+        els.selectPhase2Status.value = state.phase2Status;
+        els.inputBaseUrl.value = state.publicBaseUrl || '';
+      }
+
+      function renderHero(level, entity) {
+        const subtitles = {
+          1: `Empresa americana aberta, conta em dólar e Stripe EUA prontas para receber — sem burocracia.`,
+          2: `Estrutura jurídica e financeira nos EUA para faturar em dólar, manter caixa lá fora e operar com credibilidade internacional.`,
+          3: `Presença jurídica e bancária nos Estados Unidos para faturamento internacional via Commercial Invoices, recebimento recorrente na Stripe EUA e gestão de caixa em moeda forte.`,
+          4: `Arquitetura jurídica, fiscal e bancária nos EUA para faturamento profissional via Commercial Invoices, conformidade documental (W-9 / W-8BEN-E / preparação para 1099), Stripe Americana e gestão de caixa em dólar.`
+        };
+
+        els.heroTitle.innerHTML = `Sua LLC nos Estados Unidos — <span class="text-pledge-gold">${entity}</span>`;
+        els.heroSubtitle.textContent = subtitles[level] || subtitles[2];
+
+        if (level >= 3) {
+          const highlights = level === 3
+            ? [
+                ['Entidade EUA', 'LLC ativa com registro federal (EIN)'],
+                ['Banco & Stripe', 'Conta em dólar, cartão e cobrança EUA'],
+                ['Escala Modular', 'Ponte com o Brasil quando fizer sentido']
+              ]
+            : [
+                ['Entidade & Compliance', 'LLC ativa, EIN, Commercial Invoices e W-8BEN-E / W-9'],
+                ['Infraestrutura USD', 'Conta empresarial americana, cartão corporativo e Stripe EUA'],
+                ['Ponte Bilateral', 'Subsidiária BR + câmbio via XP ou C6 Bank PJ sob demanda']
+              ];
+
+          els.heroHighlights.innerHTML = highlights.map(([k, v]) => `
+            <div class="bg-white/5 border border-white/10 rounded-xl px-3.5 py-2.5">
+              <div class="text-[10px] uppercase tracking-wider text-pledge-gold font-semibold">${k}</div>
+              <div class="text-xs text-white font-medium mt-0.5">${v}</div>
+            </div>
+          `).join('');
+          els.heroHighlights.classList.remove('hidden');
+        } else {
+          els.heroHighlights.classList.add('hidden');
+        }
+      }
+
+      function renderPhases(level, entity) {
+        const checkSvg = '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>';
+
+        const p2PriceText = formatBRLDirect(state.phase2Brl);
+
+        const p1Items = {
+          1: [
+            `Abertura da ${entity} (nome provisório) + registro fiscal (EIN)`,
+            'Conta empresarial em dólar + cartão corporativo',
+            'Commercial Invoices + Stripe EUA: receba por crédito, débito, transferência direta ou assinatura recorrente'
+          ],
+          2: [
+            `<strong>${entity} + EIN:</strong> constituição oficial nos EUA e número fiscal federal.`,
+            '<strong>Conta USD + Cartão:</strong> custódia em dólar e pagamento de despesas lá fora.',
+            '<strong>Commercial Invoices &amp; Stripe EUA:</strong> seus clientes pagam por crédito, débito, transferência bancária direta ou assinatura recorrente (crédito com transferência direta).'
+          ],
+          3: [
+            `<strong>Constituição da ${entity} + Registered Agent + EIN:</strong> entidade ativa nos EUA (nome definitivo escolhido na aprovação).`,
+            '<strong>Conta Bancária Empresarial USD + Cartão Corporativo:</strong> custódia segura nos EUA sem repatriação forçada.',
+            '<strong>Faturamento via Commercial Invoices &amp; Stripe EUA:</strong> pagamentos avulsos ou assinaturas recorrentes via cartão de crédito, débito ou transferência bancária direta.'
+          ],
+          4: [
+            `<strong>Constituição da ${entity} + Registered Agent + EIN:</strong> abertura oficial, identificação fiscal federal e diretrizes de W-8BEN-E, W-9 e 1099.`,
+            '<strong>Conta Bancária Empresarial USD + Cartão Corporativo:</strong> custódia em moeda forte nos EUA para despesas operacionais e reserva.',
+            '<strong>Commercial Invoices &amp; Stripe Americana:</strong> faturamento corporativo com recebimento via cartão de crédito, débito, transferência bancária direta ou assinatura recorrente em crédito com liquidação direta.'
+          ]
+        };
+
+        const p2Items = {
+          1: [
+            'Subsidiária no Brasil conectada à LLC (+45 dias corridos após LLC ativa)',
+            'Ponte de câmbio via XP ou C6 Bank PJ',
+            `Fluxo futuro: ${p2PriceText} + tradução juramentada (só inicia após a LLC operacional)`
+          ],
+          2: [
+            '<strong>Subsidiária BR (+45 dias corridos):</strong> estrutura brasileira conectada à LLC americana.',
+            '<strong>Ponte Cambial (XP ou C6 PJ):</strong> repatriação para o Brasil sob demanda com previsibilidade.',
+            `<strong>Fluxo futuro (${p2PriceText} + tradução juramentada):</strong> pagamento inicia somente quando a LLC americana já estiver operacional.`
+          ],
+          3: [
+            '<strong>Subsidiária Brasileira Conectada (+45 dias corridos):</strong> operação bilateral organizada entre EUA e Brasil.',
+            '<strong>Ponte de Câmbio (XP ou C6 Bank PJ):</strong> canal estruturado para trazer recursos ao Brasil com eficiência cambial.',
+            `<strong>Fluxo futuro (${p2PriceText} + tradução juramentada):</strong> contabilizado à parte; cobrança inicia apenas após a LLC americana estar ativa.`
+          ],
+          4: [
+            '<strong>Subsidiária Brasileira Conectada à LLC (+45 dias corridos):</strong> modelagem societária bilateral para operação integrada Brasil–EUA.',
+            '<strong>Ponte de Câmbio (XP ou C6 Bank PJ):</strong> conexão bancária PJ no Brasil para repatriação sob demanda com compliance e spreads competitivos.',
+            `<strong>Fluxo futuro (${p2PriceText} + tradução juramentada):</strong> não altera o total da Fase 1; fluxo de pagamento inicia somente com a LLC americana operacional.`
+          ]
+        };
+
+        els.phase1List.innerHTML = (p1Items[level] || p1Items[2]).map((txt) => `
+          <li class="flex items-start gap-2">
+            <span class="mt-0.5 w-4 h-4 rounded-full bg-pledge-navy/10 text-pledge-navy flex items-center justify-center shrink-0">${checkSvg}</span>
+            <span>${txt}</span>
+          </li>
+        `).join('');
+
+        els.phase2List.innerHTML = (p2Items[level] || p2Items[2]).map((txt) => `
+          <li class="flex items-start gap-2">
+            <span class="mt-0.5 w-4 h-4 rounded-full bg-pledge-goldLight text-[#9A6F26] flex items-center justify-center shrink-0">${checkSvg}</span>
+            <span>${txt}</span>
+          </li>
+        `).join('');
+
+        els.phase2Card.classList.toggle('hidden', !state.showPhase2);
+        els.phasesGrid.className = state.showPhase2
+          ? 'grid grid-cols-1 md:grid-cols-2 gap-4 print-grid-2'
+          : 'grid grid-cols-1 gap-4';
+      }
+
+      function renderJurisdictions(level) {
+        els.jurisdictionCards.innerHTML = JURISDICTIONS.map((j) => {
+          const isSelected = state.selectedState === j.code;
+          const priceUsd = state.prices[j.code] ?? 0;
+          const brlText = formatBRL(priceUsd, state.usdBrl);
+
+          const borderClasses = isSelected
+            ? (j.recommended
+                ? 'border-2 border-pledge-gold ring-2 ring-pledge-gold/25 bg-white shadow-lg'
+                : 'border-2 border-pledge-navy ring-2 ring-pledge-navy/15 bg-white shadow-lg')
+            : (j.recommended
+                ? 'border-2 border-pledge-gold/60 bg-white hover:border-pledge-gold shadow-sm'
+                : 'border border-slate-200 bg-white hover:border-slate-300 shadow-sm');
+
+          const badgeClasses = j.recommended
+            ? 'bg-pledge-gold text-pledge-navy font-bold'
+            : 'bg-slate-100 text-slate-600 font-semibold';
+
+          return `
+            <button
+              type="button"
+              data-select-state="${j.code}"
+              class="text-left rounded-2xl p-4 transition flex flex-col justify-between print-avoid-break ${borderClasses}"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] uppercase tracking-wider ${badgeClasses}">
+                    ${j.recommended ? '★ ' : ''}${j.badge}
+                  </span>
+                  ${isSelected
+                    ? '<span class="w-4 h-4 rounded-full bg-pledge-emerald text-white flex items-center justify-center shrink-0"><svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span>'
+                    : '<span class="w-3.5 h-3.5 rounded-full border border-slate-300 shrink-0"></span>'}
+                </div>
+
+                <h3 class="font-display text-base font-bold text-pledge-navy">${j.name}</h3>
+
+                <div class="mt-2.5 pb-2.5 border-b border-slate-100">
+                  <div class="font-display text-2xl font-extrabold text-pledge-navy leading-none">${formatUSD(priceUsd)}</div>
+                  ${state.showBrl ? `<div class="text-xs font-semibold text-pledge-emerald mt-1">≈ ${brlText}</div>` : ''}
+                </div>
+
+                <div class="mt-2.5 flex items-center justify-between text-[11px] text-slate-600">
+                  <span>Prazo: <strong class="text-slate-800">${j.formationTime}</strong></span>
+                  <span>Anual: <strong class="text-slate-800">${j.annualFeeShort.replace(' / ano', '')}</strong></span>
+                </div>
+              </div>
+
+              <p class="mt-2.5 pt-2.5 border-t border-slate-100 text-[11px] text-slate-600 leading-snug">
+                ${j.profileByLevel[level] || j.profileByLevel[2]}
+              </p>
+            </button>
+          `;
+        }).join('');
+
+        els.jurisdictionCards.querySelectorAll('[data-select-state]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const code = btn.getAttribute('data-select-state');
+            if (code && code !== state.selectedState) {
+              state.selectedState = code;
+              saveState(state);
+              render();
+            }
+          });
+        });
+
+        // Delaware Callout scales cleanly with Complexity Level
+        const diffUsd = (Number(state.prices.DE) || 0) - (Number(state.prices.NM) || 0);
+        const diffText = diffUsd > 0
+          ? `Apenas +${formatUSD(diffUsd)}${state.showBrl ? ` (≈ ${formatBRL(diffUsd, state.usdBrl)})` : ''} vs. Novo México`
+          : 'Padrão-ouro EUA';
+
+        if (level === 1) {
+          els.delawareCallout.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="text-pledge-gold text-sm">★</span>
+                <p class="text-xs sm:text-sm text-slate-100"><strong class="text-white">Por que Delaware?</strong> Mais credibilidade nos EUA e pronta para escalar sem trocar de estado depois.</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-pledge-emerald/20 border border-pledge-emerald/40 text-emerald-200 text-xs font-semibold shrink-0">${diffText}</span>
+            </div>
+          `;
+        } else if (level === 2) {
+          els.delawareCallout.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <div class="font-display text-sm sm:text-base font-bold text-white flex items-center gap-2">
+                <span class="text-pledge-gold">★</span> Por que recomendamos Delaware
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-pledge-emerald/20 border border-pledge-emerald/40 text-emerald-200 text-xs font-semibold">${diffText}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-200">
+              <div><strong class="text-white">Credibilidade imediata:</strong> estado preferido por empresas digitais e contratos B2B nos EUA.</div>
+              <div><strong class="text-white">Segurança jurídica:</strong> leis societárias claras e previsíveis.</div>
+              <div><strong class="text-white">Pronta para crescer:</strong> aceita sócios, investidores ou evolução societária sem retrabalho.</div>
+            </div>
+          `;
+        } else if (level === 3) {
+          els.delawareCallout.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3 pb-3 border-b border-white/10">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-pledge-gold">Recomendação Pledge</span>
+                <h3 class="font-display text-sm sm:text-base font-bold text-white">Por que Delaware vale o upgrade</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-pledge-emerald/20 border border-pledge-emerald/40 text-emerald-200 text-xs font-semibold">${diffText}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-200">
+              <div><strong class="text-white">01. Padrão do mercado tech:</strong> mais de 65% da Fortune 500 e a maioria das empresas digitais nos EUA estão em Delaware.</div>
+              <div><strong class="text-white">02. Segurança societária:</strong> jurisdição especializada em direito empresarial, com decisões rápidas e previsíveis.</div>
+              <div><strong class="text-white">03. Pronta para escala:</strong> facilita entrada de sócios, investidores ou mudança de estrutura futura sem recomeçar.</div>
+              <div><strong class="text-white">04. Aderência B2B:</strong> clientes corporativos americanos já confiam nos contratos regidos por Delaware.</div>
+            </div>
+          `;
+        } else {
+          els.delawareCallout.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3 pb-3 border-b border-white/10">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-pledge-gold">Recomendação Pledge · Padrão-Ouro</span>
+                <h3 class="font-display text-sm sm:text-base font-bold text-white">Por que Delaware é o padrão para negócios digitais em escala</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-pledge-emerald/20 border border-pledge-emerald/40 text-emerald-200 text-xs font-semibold">${diffText}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-200">
+              <div><strong class="text-white">01. Ecossistema Tech:</strong> +65% das empresas da Fortune 500 e a grande maioria das startups de software nos EUA são constituídas em Delaware.</div>
+              <div><strong class="text-white">02. Court of Chancery:</strong> tribunal dedicado exclusivamente a disputas societárias, sem júri popular, garantindo previsibilidade jurídica.</div>
+              <div><strong class="text-white">03. Pronta para VC &amp; Flip:</strong> facilita captação com investidores-anjo/VCs e eventual conversão futura (<em>Delaware Flip</em> para C-Corp).</div>
+              <div><strong class="text-white">04. Contratos Enterprise:</strong> clientes B2B americanos têm familiaridade imediata com contratos e compliance sob legislação de Delaware.</div>
+            </div>
+          `;
+        }
+      }
+
+      function renderTimeline(level, selected) {
+        els.timelineStateLabel.textContent = selected.name;
+        els.timelineTotalDuration.textContent = selected.totalDuration;
+
+        const steps = [
+          {
+            num: '01',
+            title: 'Abertura da LLC',
+            time: selected.stage1Time,
+            desc: {
+              1: `Registro oficial em ${selected.name}.`,
+              2: `Constituição oficial em ${selected.name} e entrega dos documentos societários.`,
+              3: `Reserva de nome, registro oficial em ${selected.name} e entrega da Certidão de Constituição.`,
+              4: `Definição da jurisdição (${selected.name}), reserva de nome, constituição oficial e entrega dos documentos societários.`
+            }[level]
+          },
+          {
+            num: '02',
+            title: 'Registro Fiscal (EIN)',
+            time: selected.stage2Time,
+            desc: {
+              1: 'Emissão do número fiscal americano.',
+              2: 'Emissão do EIN federal para faturar e abrir conta bancária nos EUA.',
+              3: 'Emissão do EIN ativo no IRS + orientação prática para Commercial Invoices.',
+              4: 'Emissão do EIN federal (IRS) + diretrizes de Commercial Invoices, W-8BEN-E, W-9 e preparação para 1099.'
+            }[level]
+          },
+          {
+            num: '03',
+            title: 'Banco USD & Stripe',
+            time: selected.stage3Time,
+            desc: {
+              1: 'Conta empresarial, cartão e Stripe EUA.',
+              2: 'Abertura da conta em dólar, cartão corporativo e ativação da Stripe EUA.',
+              3: 'Homologação da conta empresarial em dólar, cartão corporativo americano e validação da Stripe EUA.',
+              4: 'Homologação completa da conta empresarial em dólar, emissão do cartão corporativo e validação da Stripe Americana.'
+            }[level]
+          }
+        ];
+
+        if (state.showPhase2) {
+          steps.push({
+            num: '04',
+            title: 'Ponte Brasil (Fase 2)',
+            time: '+45 dias*',
+            optional: true,
+            desc: {
+              1: 'Subsidiária BR + câmbio XP ou C6 PJ após LLC ativa.',
+              2: 'Subsidiária BR + ponte de câmbio (XP ou C6 PJ). Inicia após a LLC operacional.',
+              3: 'Estruturação da subsidiária brasileira (+45 dias corridos) e canal de câmbio XP ou C6 Bank PJ após a LLC ativa.',
+              4: 'Integração da subsidiária brasileira (+45 dias corridos) e ponte de câmbio via XP ou C6 Bank PJ, com início apenas após a LLC operacional.'
+            }[level]
+          });
+        }
+
+        els.timelineContainer.className = state.showPhase2
+          ? 'grid grid-cols-1 md:grid-cols-4 gap-3.5 print-grid-4'
+          : 'grid grid-cols-1 md:grid-cols-3 gap-3.5';
+
+        els.timelineContainer.innerHTML = steps.map((step) => `
+          <div class="rounded-2xl border ${step.optional ? 'border-dashed border-pledge-gold/60 bg-pledge-goldLight/25' : 'border-slate-200 bg-slate-50/60'} p-4 print-avoid-break">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-md ${step.optional ? 'bg-pledge-gold text-pledge-navy' : 'bg-pledge-navy text-white'} font-display font-bold text-[11px]">
+                ${step.num}
+              </span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${step.optional ? 'bg-pledge-goldLight text-[#8A6320]' : 'bg-white border border-slate-200 text-slate-700'}">
+                ${step.time}
+              </span>
+            </div>
+            <h3 class="font-display text-sm font-bold text-pledge-navy">${step.title}</h3>
+            <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">${step.desc}</p>
+          </div>
+        `).join('');
+      }
+
+      function buildWhatsAppMessage(selected) {
+        const client = state.clientName.trim() || 'Cliente';
+        const entity = state.entityName.trim() || 'JPM LLC';
+        const priceUsd = Number(state.prices[selected.code]) || 0;
+        const rate = Number(state.usdBrl) || 5.7021;
+        const p2BrlText = formatBRLDirect(state.phase2Brl);
+
+        const cashUsd = priceUsd * 0.9;
+        const entryUsd = priceUsd * 0.5;
+        const instUsd = (priceUsd * 0.5) / 3;
+
+        let paymentLine;
+        if (state.paymentMethod === 'cash') {
+          paymentLine = state.showBrl
+            ? `À vista com 10% OFF: ${formatUSDExact(cashUsd)} (≈ ${formatBRL(cashUsd, rate)})`
+            : `À vista com 10% OFF: ${formatUSDExact(cashUsd)}`;
+        } else {
+          paymentLine = state.showBrl
+            ? `50% entrada (${formatUSDExact(entryUsd)} / ≈ ${formatBRL(entryUsd, rate)}) + 3x de ${formatUSDExact(instUsd)} (≈ ${formatBRL(instUsd, rate)})`
+            : `50% entrada (${formatUSDExact(entryUsd)}) + 3x de ${formatUSDExact(instUsd)}`;
+        }
+
+        const priceLine = state.showBrl
+          ? `${formatUSD(priceUsd)} (≈ ${formatBRL(priceUsd, rate)})`
+          : formatUSD(priceUsd);
+
+        const phase2Line = !state.showPhase2
+          ? 'Apenas Fase 1 (EUA)'
+          : (state.phase2Status === 'included'
+              ? `Prever Fase 2 (Subsidiária BR + XP/C6) como fluxo futuro (+45 dias após LLC ativa · ${p2BrlText} + tradução juramentada)`
+              : 'Deixar Fase 2 (Subsidiária BR) para avaliar depois');
+
+        return [
+          `Olá! Analisei a proposta da *${entity}* (nome provisório — ${client}) e essa é a configuração que faz mais sentido:`,
+          ``,
+          `• *Jurisdição:* ${selected.name}`,
+          `• *Total Fase 1 (LLC):* ${priceLine}`,
+          `• *Pagamento escolhido:* ${paymentLine}`,
+          `• *Taxa anual estatal:* ${selected.annualFeeShort} (paga apenas entre maio e dezembro de 2027, dependendo do estado)`,
+          `• *Prazo estimado Fase 1:* ${selected.totalDuration}`,
+          `• *Fase 2 (fluxo futuro):* ${phase2Line}`,
+          ``,
+          `Podemos definir o nome definitivo da LLC e avançar para os próximos passos?`
+        ].join('\n');
+      }
+
+      function renderSummary(selected) {
+        const entity = state.entityName.trim() || 'JPM LLC';
+        const priceUsd = Number(state.prices[selected.code]) || 0;
+        const rate = Number(state.usdBrl) || 5.7021;
+
+        els.summaryStateBadge.textContent = selected.recommended
+          ? `★ ${selected.name}`
+          : selected.name;
+        els.summaryEntityName.textContent = entity;
+        els.summaryPriceUsd.textContent = formatUSD(priceUsd);
+        els.summaryPriceBrl.textContent = formatBRL(priceUsd, rate);
+        els.summaryPriceBrlWrap.classList.toggle('hidden', !state.showBrl);
+        els.exchangeRateFoot.classList.toggle('hidden', !state.showBrl);
+        els.footerRateText.textContent = `US$ 1 = R$ ${formatRate(rate)}`;
+
+        // Payment conditions calculations (50% + up to 3x OR 10% OFF cash)
+        const entryUsd = priceUsd * 0.5;
+        const instUsd = (priceUsd * 0.5) / 3;
+        const cashUsd = priceUsd * 0.9;
+
+        if (state.showBrl) {
+          els.payInstallmentsDetail.innerHTML =
+            `Entrada: <strong class="text-slate-900">${formatBRL(entryUsd, rate)}</strong> (${formatUSDExact(entryUsd)})<br>` +
+            `Saldo: até <strong class="text-slate-900">3x de ${formatBRL(instUsd, rate)}</strong>`;
+          els.payCashDetail.innerHTML =
+            `Total à vista: <strong class="text-pledge-emerald">${formatBRL(cashUsd, rate)}</strong><br>` +
+            `(${formatUSDExact(cashUsd)} · economia de ${formatBRL(priceUsd - cashUsd, rate)})`;
+        } else {
+          els.payInstallmentsDetail.innerHTML =
+            `Entrada: <strong class="text-slate-900">${formatUSDExact(entryUsd)}</strong><br>` +
+            `Saldo: até <strong class="text-slate-900">3x de ${formatUSDExact(instUsd)}</strong>`;
+          els.payCashDetail.innerHTML =
+            `Total à vista: <strong class="text-pledge-emerald">${formatUSDExact(cashUsd)}</strong><br>` +
+            `Economia de ${formatUSDExact(priceUsd - cashUsd)}`;
+        }
+
+        const isCash = state.paymentMethod === 'cash';
+        els.btnPayInstallments.className = !isCash
+          ? 'text-left rounded-xl p-3 border-2 border-pledge-navy bg-slate-50/90 shadow-sm transition'
+          : 'text-left rounded-xl p-3 border border-slate-200 bg-white hover:border-slate-300 transition';
+        els.btnPayCash.className = isCash
+          ? 'text-left rounded-xl p-3 border-2 border-pledge-emerald bg-pledge-emeraldLight/40 shadow-sm transition'
+          : 'text-left rounded-xl p-3 border border-slate-200 bg-white hover:border-slate-300 transition';
+
+        els.dotPayInstallments.className = !isCash
+          ? 'w-3.5 h-3.5 rounded-full bg-pledge-navy border-2 border-pledge-navy shrink-0'
+          : 'w-3.5 h-3.5 rounded-full border border-slate-300 shrink-0';
+        els.dotPayCash.className = isCash
+          ? 'w-3.5 h-3.5 rounded-full bg-pledge-emerald border-2 border-pledge-emerald shrink-0'
+          : 'w-3.5 h-3.5 rounded-full border border-slate-300 shrink-0';
+
+        els.summaryAnnualFee.textContent = `${selected.annualFeeShort} (${selected.annualFeeDetail})`;
+        els.summaryFormationTime.textContent = selected.formationTime;
+
+        els.summaryPhase2Row.classList.toggle('hidden', !state.showPhase2);
+        els.summaryPhase2PriceBrl.textContent = formatBRLDirect(state.phase2Brl);
+        const isInc = state.phase2Status === 'included';
+        els.btnPhase2Future.className = !isInc
+          ? 'px-2.5 py-1 rounded-md text-[11px] font-semibold bg-pledge-navy text-white shadow-sm transition'
+          : 'px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition';
+        els.btnPhase2Included.className = isInc
+          ? 'px-2.5 py-1 rounded-md text-[11px] font-semibold bg-pledge-navy text-white shadow-sm transition'
+          : 'px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition';
+
+        els.summaryPhase2PrintBadge.textContent = isInc
+          ? 'Prevista como fluxo futuro (+45 dias)'
+          : 'A definir após a LLC ativa';
+
+        const phone = cleanPhone(state.whatsappNumber);
+        const msg = buildWhatsAppMessage(selected);
+        els.btnSendWhatsApp.href = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+        els.printWhatsappDisplay.textContent = formatPhonePretty(phone);
+      }
+
+      function render() {
+        const level = Math.min(4, Math.max(1, Number(state.complexity) || 2));
+        const client = state.clientName.trim() || 'Cliente';
+        const entity = state.entityName.trim() || 'JPM LLC';
+        const date = state.proposalDate.trim() || '05/12/2026';
+
+        document.title = `Pledge — ${entity} (${client})`;
+
+        els.toolbarComplexityPill.textContent = LEVEL_META[level].label;
+        els.complexityHint.textContent = LEVEL_META[level].hint;
+
+        document.querySelectorAll('[data-set-level]').forEach((btn) => {
+          const btnLvl = Number(btn.getAttribute('data-set-level'));
+          btn.classList.toggle('text-pledge-gold', btnLvl === level);
+          btn.classList.toggle('font-bold', btnLvl === level);
+        });
+
+        document.querySelectorAll('[data-bind="clientName"]').forEach((el) => { el.textContent = client; });
+        document.querySelectorAll('[data-bind="entityName"]').forEach((el) => { el.textContent = entity; });
+        document.querySelectorAll('[data-bind="proposalDate"]').forEach((el) => { el.textContent = date; });
+
+        const selected = JURISDICTIONS.find((j) => j.code === state.selectedState) || JURISDICTIONS[3];
+        renderHero(level, entity);
+        renderPhases(level, entity);
+        renderJurisdictions(level);
+        renderTimeline(level, selected);
+        renderSummary(selected);
+      }
+
+      // Event Listeners
+      els.btnToggleEditor.addEventListener('click', () => {
+        els.drawer.classList.toggle('hidden');
+      });
+
+      els.btnClientPreview.addEventListener('click', () => {
+        els.drawer.classList.add('hidden');
+        els.toolbar.classList.add('hidden');
+        els.btnExitPreview.classList.remove('hidden');
+      });
+
+      els.btnExitPreview.addEventListener('click', () => {
+        els.toolbar.classList.remove('hidden');
+        els.btnExitPreview.classList.add('hidden');
+      });
+
+      function copyTextToClipboard(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast(successMsg);
+          }).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      els.btnCopyClientLink.addEventListener('click', () => {
+        const token = encodeProposalPayload(state);
+        let base = (state.publicBaseUrl || '').trim();
+        const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+
+        if (!base && isHttp && window.location.hostname) {
+          base = window.location.origin + window.location.pathname;
+        }
+
+        if (base) {
+          base = base.split('?')[0].split('#')[0];
+          const clientUrl = `${base}?p=${token}`;
+          copyTextToClipboard(clientUrl, 'Link do cliente copiado! Pronto para enviar no WhatsApp.');
+        } else {
+          const queryOnly = `?p=${token}`;
+          copyTextToClipboard(queryOnly, 'Parâmetro ?p=... copiado! Preencha a URL do GitHub Pages em Customizar ou publique para gerar o link completo.');
+        }
+      });
+
+      els.inputBaseUrl.addEventListener('input', (e) => {
+        state.publicBaseUrl = e.target.value;
+        saveState(state);
+      });
+
+      els.btnPrintPdf.addEventListener('click', () => {
+        window.print();
+      });
+
+      els.btnResetDefaults.addEventListener('click', () => {
+        state = structuredCloneSafe(DEFAULTS);
+        saveState(state);
+        syncInputsFromState();
+        render();
+        showToast('Configurações restauradas para o padrão.');
+      });
+
+      els.inputComplexity.addEventListener('input', (e) => {
+        state.complexity = Number(e.target.value) || 2;
+        saveState(state);
+        render();
+      });
+
+      document.querySelectorAll('[data-set-level]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.complexity = Number(btn.getAttribute('data-set-level')) || 2;
+          els.inputComplexity.value = state.complexity;
+          saveState(state);
+          render();
+        });
+      });
+
+      els.inputClientName.addEventListener('input', (e) => {
+        state.clientName = e.target.value;
+        saveState(state);
+        render();
+      });
+      els.inputEntityName.addEventListener('input', (e) => {
+        state.entityName = e.target.value;
+        saveState(state);
+        render();
+      });
+      els.inputDate.addEventListener('input', (e) => {
+        state.proposalDate = e.target.value;
+        saveState(state);
+        render();
+      });
+      els.inputUsdBrl.addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        if (Number.isFinite(v) && v > 0) {
+          state.usdBrl = v;
+          saveState(state);
+          render();
+        }
+      });
+      els.inputWhatsapp.addEventListener('input', (e) => {
+        state.whatsappNumber = e.target.value;
+        saveState(state);
+        render();
+      });
+
+      [
+        ['inputPriceNM', 'NM'],
+        ['inputPriceWY', 'WY'],
+        ['inputPriceFL', 'FL'],
+        ['inputPriceDE', 'DE']
+      ].forEach(([key, code]) => {
+        els[key].addEventListener('input', (e) => {
+          const v = parseFloat(e.target.value);
+          state.prices[code] = Number.isFinite(v) && v >= 0 ? v : 0;
+          saveState(state);
+          render();
+        });
+      });
+
+      els.toggleShowBrl.addEventListener('change', (e) => {
+        state.showBrl = e.target.checked;
+        saveState(state);
+        render();
+      });
+      els.toggleShowPhase2.addEventListener('change', (e) => {
+        state.showPhase2 = e.target.checked;
+        saveState(state);
+        render();
+      });
+      els.selectPhase2Status.addEventListener('change', (e) => {
+        state.phase2Status = e.target.value;
+        saveState(state);
+        render();
+      });
+
+      els.inputPhase2Brl.addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        state.phase2Brl = Number.isFinite(v) && v >= 0 ? v : 0;
+        saveState(state);
+        render();
+      });
+
+      els.btnPayInstallments.addEventListener('click', () => {
+        state.paymentMethod = 'installments';
+        saveState(state);
+        render();
+      });
+      els.btnPayCash.addEventListener('click', () => {
+        state.paymentMethod = 'cash';
+        saveState(state);
+        render();
+      });
+
+      // Client-side Phase 2 toggle inside the proposal summary
+      els.btnPhase2Future.addEventListener('click', () => {
+        state.phase2Status = 'future';
+        els.selectPhase2Status.value = 'future';
+        saveState(state);
+        render();
+      });
+      els.btnPhase2Included.addEventListener('click', () => {
+        state.phase2Status = 'included';
+        els.selectPhase2Status.value = 'included';
+        saveState(state);
+        render();
+      });
+
+      // Copy Summary Fallback
+      els.btnCopySummary.addEventListener('click', () => {
+        const selected = JURISDICTIONS.find((j) => j.code === state.selectedState) || JURISDICTIONS[3];
+        const text = buildWhatsAppMessage(selected);
+        copyTextToClipboard(text, 'Resumo copiado para a área de transferência.');
+      });
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg || 'Copiado para a área de transferência.');
+        } catch (err) {
+          showToast('Não foi possível copiar automaticamente.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Enforce clean Customer-Facing mode when not in Studio mode
+      if (!IS_STUDIO_MODE) {
+        els.toolbar.classList.add('hidden');
+        els.drawer.classList.add('hidden');
+        els.btnExitPreview.classList.add('hidden');
+      }
+
+      syncInputsFromState();
+      render();
+    })();
+  </script>
+</body>
+</html>
