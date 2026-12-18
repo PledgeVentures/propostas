@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proposta de Identidade Visual | Pledge Business Consulting x MUV</title>
+  <meta name="description" content="Redesign institucional da marca, guia de estilo e kit visual para o site e redes sociais da ONG MUV (Mulheres Unidas contra a Violência)." />
+  <meta name="theme-color" content="#3B0764" />
+  <link rel="canonical" href="https://pledgeventures.github.io/audiovisual/proposta_ongmuv" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Pledge Business Consulting" />
+  <meta property="og:url" content="https://pledgeventures.github.io/audiovisual/proposta_ongmuv" />
+  <meta property="og:title" content="Proposta de Identidade Visual | Pledge Business Consulting x MUV" />
+  <meta property="og:description" content="Nova identidade visual institucional, guia de estilo para o site e kit editável para a ONG MUV de Cataguases." />
+  <meta property="og:image" content="https://pledgeventures.github.io/audiovisual/preview-muv.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Proposta de Identidade Visual Pledge Business Consulting x MUV" />
+
+  <!-- Twitter / X Preview -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Proposta de Identidade Visual | Pledge Business Consulting x MUV" />
+  <meta name="twitter:description" content="Nova identidade visual institucional, guia de estilo para o site e kit editável para a ONG MUV de Cataguases." />
+  <meta name="twitter:image" content="https://pledgeventures.github.io/audiovisual/preview-muv.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #FAF9FC;
+      color: #111827;
+      -webkit-font-smoothing: antialiased;
+    }
+    .glass-card {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(88, 28, 135, 0.04);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF; }
+      .glass-card { box-shadow: none; border-color: #D1D5DB; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-900">
+
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-purple-100 no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-xs tracking-tight shrink-0">
+          PB
+        </div>
+        <div class="truncate">
+          <span class="font-semibold text-sm text-slate-900">Pledge Business Consulting</span>
+          <span class="text-slate-400 mx-1.5">x</span>
+          <span class="font-semibold text-sm text-purple-700">MUV</span>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-5 text-xs font-medium text-slate-600">
+        <a href="#diagnostico" class="hover:text-purple-800 transition-colors">Diagnóstico</a>
+        <a href="#cronograma" class="hover:text-purple-800 transition-colors">Cronograma</a>
+        <a href="#pacotes" class="hover:text-purple-800 transition-colors">Opções</a>
+        <a href="#fechamento" class="hover:text-purple-800 transition-colors">Investimento</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-print" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 transition-colors">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Salvar PDF</span>
+        </button>
+        <a href="#fechamento" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-700 text-white text-xs font-medium hover:bg-purple-800 transition-colors">
+          Ver investimento
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+
+    <!-- Studio Config Banner (only visible in Studio Mode) -->
+    <section id="studio-panel" class="hidden glass-card rounded-2xl p-5 border-purple-300 bg-purple-50/50 no-print">
+      <div class="flex items-center justify-between gap-4 mb-4">
+        <div class="flex items-center gap-2">
+          <i data-lucide="sliders" class="w-4 h-4 text-purple-700"></i>
+          <h2 class="text-sm font-semibold text-purple-950">Modo Produtor (Ajuste rápido de valores e entrada)</h2>
+        </div>
+        <button id="btn-close-studio" type="button" class="text-xs font-medium text-purple-800 hover:underline">Fechar editor</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+        <label class="block">
+          <span class="text-slate-600 font-medium block mb-1">Essencial (R$)</span>
+          <input id="input-p1" type="number" min="0" step="50" value="650" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-600" />
+        </label>
+        <label class="block">
+          <span class="text-slate-600 font-medium block mb-1">Institucional (R$)</span>
+          <input id="input-p2" type="number" min="0" step="50" value="950" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-600" />
+        </label>
+        <label class="block">
+          <span class="text-slate-600 font-medium block mb-1">Completo 2027 (R$)</span>
+          <input id="input-p3" type="number" min="0" step="50" value="1350" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-600" />
+        </label>
+        <label class="block">
+          <span class="text-slate-600 font-medium block mb-1">Entrada (%)</span>
+          <input id="input-entry-pct" type="number" min="10" max="100" step="5" value="50" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-600" />
+        </label>
+        <label class="block">
+          <span class="text-slate-600 font-medium block mb-1">Chave Pix</span>
+          <input id="input-pix-key" type="text" value="pledgepix@outlook.com" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-600" />
+        </label>
+      </div>
+    </section>
+
+    <!-- Hero -->
+    <section class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+        <div class="space-y-4 max-w-xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-50 border border-purple-200 text-purple-800 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-purple-600"></span>
+            Condição Especial de Apoio Social · 18/12/2026
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 leading-tight font-display">
+            Nova Identidade Visual Institucional para a ONG MUV
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Preparada para <strong class="text-slate-900">Juliana Vianna</strong> e toda a equipe da <strong class="text-slate-900">Mulheres Unidas contra a Violência (Cataguases/MG)</strong>. Uma marca forte, acolhedora e padronizada para acompanhar o Título de Utilidade Pública, destravar o novo site e profissionalizar a comunicação de 2027 em diante.
+          </p>
+
+          <div class="flex flex-wrap gap-2.5 pt-1 text-xs text-slate-600">
+            <div class="inline-flex items-center gap-1.5 bg-purple-50/70 border border-purple-100 px-3 py-1.5 rounded-lg">
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-purple-600"></i>
+              Entrega antes do recesso: <strong class="text-slate-900">23/12/2026</strong>
+            </div>
+            <div class="inline-flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-lg">
+              <i data-lucide="heart-handshake" class="w-3.5 h-3.5 text-purple-600"></i>
+              Tabela: <strong class="text-slate-900">Desconto Social ONG</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Brand Direction Previewer -->
+        <div id="brand-preview-card" class="lg:w-80 shrink-0 rounded-2xl bg-slate-900 border border-slate-800 text-white p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Prévia Interativa</span>
+            <span id="preview-mood-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 font-medium">Acolhimento</span>
+          </div>
+
+          <!-- Simulated Minimalist Logo + Web Header Preview -->
+          <div id="preview-canvas" class="rounded-xl p-4 transition-all duration-300 flex flex-col items-center justify-center gap-2.5 text-center border border-white/10" style="background: linear-gradient(135deg, #4C1D95 0%, #7C3AED 100%);">
+            <div class="flex items-center gap-2">
+              <div id="preview-emblem" class="w-9 h-9 rounded-full bg-white/15 backdrop-blur flex items-center justify-center border border-white/30">
+                <i data-lucide="heart-handshake" class="w-4 h-4 text-white"></i>
+              </div>
+              <div class="text-left leading-none">
+                <span class="font-display font-extrabold text-xl tracking-tight text-white block">MUV</span>
+                <span class="text-[9px] uppercase tracking-widest text-white/80 block mt-0.5">Cataguases · MG</span>
+              </div>
+            </div>
+            <p class="text-[10px] text-white/90 font-medium tracking-wide">Mulheres Unidas contra a Violência</p>
+          </div>
+
+          <!-- Palette Swatches Display -->
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <span id="swatch-1" class="w-5 h-5 rounded-full border border-white/20 transition-colors" style="background:#5B21B6"></span>
+              <span id="swatch-2" class="w-5 h-5 rounded-full border border-white/20 transition-colors" style="background:#9333EA"></span>
+              <span id="swatch-3" class="w-5 h-5 rounded-full border border-white/20 transition-colors" style="background:#F3E8FF"></span>
+            </div>
+            <span id="swatch-hex" class="text-[10px] font-mono text-slate-300">#5B21B6 · #9333EA</span>
+          </div>
+
+          <!-- Interactive Direction Switcher -->
+          <div class="space-y-1.5">
+            <p class="text-[10px] text-slate-400">Teste 3 direções de paleta para o redesign:</p>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-theme="lilas" class="theme-btn px-2 py-1.5 rounded-lg text-[10px] font-semibold bg-purple-600 text-white transition-colors">Lilás Oficial</button>
+              <button type="button" data-theme="magenta" class="theme-btn px-2 py-1.5 rounded-lg text-[10px] font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors">Força & Voz</button>
+              <button type="button" data-theme="solene" class="theme-btn px-2 py-1.5 rounded-lg text-[10px] font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors">Institucional</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diagnosis & Purpose -->
+    <section id="diagnostico" class="space-y-4">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-purple-700">O que vamos resolver</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Do voluntariado para uma marca institucional forte</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="glass-card rounded-2xl p-5 space-y-2.5">
+          <div class="w-9 h-9 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          </div>
+          <h3 class="font-semibold text-sm text-slate-900">Logo Limpa e Escalável</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Respeitamos a história e a simbologia da MUV, mas limpamos o traço e a tipografia para que a marca tenha leitura impecável no cabeçalho do site, no avatar do Instagram, em ofícios e em camisetas ou banners.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 space-y-2.5">
+          <div class="w-9 h-9 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center">
+            <i data-lucide="palette" class="w-4 h-4"></i>
+          </div>
+          <h3 class="font-semibold text-sm text-slate-900">Guia Pronto para o Novo Site</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Entregamos códigos exatos de cores (HEX e RGB), fontes gratuitas do Google Fonts e arquivos em vetor (SVG) e PNG transparente para quem está desenvolvendo o site aplicar sem adivinhação.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 space-y-2.5">
+          <div class="w-9 h-9 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center">
+            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+          </div>
+          <h3 class="font-semibold text-sm text-slate-900">Autonomia para as Voluntárias</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Com regras simples e templates prontos no Canva (a partir do pacote Institucional), qualquer voluntária consegue criar avisos, homenagens e campanhas mantendo o feed com cara de organização sólida.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fast Pre-Holiday Timeline -->
+    <section id="cronograma" class="glass-card rounded-2xl p-6 sm:p-7 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Cronograma Acelerado</span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">Entrega pronta antes do recesso de fim de ano</h2>
+        </div>
+        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-purple-800 bg-purple-50 px-3 py-1 rounded-full self-start sm:self-auto">
+          <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+          Destrava o site ainda em dezembro
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="rounded-xl border border-purple-200 bg-purple-50/40 p-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-purple-800">Sex · 18/12</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-purple-700 text-white">Início</span>
+          </div>
+          <p class="text-sm font-semibold text-slate-900">Aprovação e Direção Criativa</p>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Escolha do pacote, confirmação da entrada e alinhamento rápido pelo WhatsApp sobre referências que a diretoria da MUV mais gosta.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700">Seg · 21/12</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-700">Revisão</span>
+          </div>
+          <p class="text-sm font-semibold text-slate-900">Apresentação da Nova Marca</p>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Envio das propostas de logo, paleta e tipografia aplicadas em mockups reais (site e Instagram) para a diretoria revisar e pedir ajustes.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700">Qua · 23/12</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-900 text-white">Entrega</span>
+          </div>
+          <p class="text-sm font-semibold text-slate-900">Kit Final Pronto para Uso</p>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Entrega da pasta organizada no Google Drive com todos os arquivos em alta resolução, guia de estilo e templates para entrar em 2027 com tudo pronto.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Social Pricing Options -->
+    <section id="pacotes" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-purple-700">Tabela Social para ONGs · Escolha o que cabe no orçamento</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Três opções sob medida para a MUV</h2>
+        </div>
+        <span class="text-xs text-slate-500">Clique em uma opção para simular abaixo</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Option 1: Essencial -->
+        <button type="button" data-plan="essencial" class="plan-card text-left glass-card rounded-2xl p-5 flex flex-col justify-between gap-5 transition-all hover:border-purple-400 focus:outline-none">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-700">Opção 1</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Destrava o Site</span>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Essencial</h3>
+              <p class="text-xs text-slate-500 mt-0.5">O núcleo visual para retomar o site imediatamente</p>
+            </div>
+            <div class="pt-1">
+              <span class="text-[11px] text-slate-400 line-through block">Tabela comercial: R$ 1.400</span>
+              <span class="js-p1-val text-2xl font-bold text-slate-900">R$ 650</span>
+            </div>
+            <ul class="text-xs text-slate-600 space-y-2 pt-2 border-t border-slate-100">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-purple-600 shrink-0 mt-0.5"></i> Redesign profissional da Logo MUV</li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-purple-600 shrink-0 mt-0.5"></i> Arquivos em SVG, PNG transparente e PDF (colorida, branca e mono)</li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-purple-600 shrink-0 mt-0.5"></i> Paleta de cores (HEX/RGB) + 2 fontes gratuitas para o site</li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-purple-600 shrink-0 mt-0.5"></i> Avatar para Instagram/WhatsApp + Favicon do site</li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-purple-600 shrink-0 mt-0.5"></i> Até 2 rodadas de ajustes incluídas</li>
+            </ul>
+          </div>
+        </button>
+
+        <!-- Option 2: Institucional (Recommended) -->
+        <button type="button" data-plan="institucional" class="plan-card text-left glass-card rounded-2xl p-5 flex flex-col justify-between gap-5 transition-all hover:border-purple-400 focus:outline-none">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-purple-800">Opção 2</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-purple-700 text-white">Recomendado</span>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Institucional Completo</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Marca forte + autonomia diária para a equipe no Canva</p>
+            </div>
+            <div class="pt-1">
+              <span class="text-[11px] text-slate-400 line-through block">Tabela comercial: R$ 2.200</span>
+              <span class="js-p2-val text-2xl font-bold text-slate-900">R$ 950</span>
+            </div>
+            <ul class="text-xs text-slate-600 space-y-2 pt-2 border-t border-slate-100">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-purple-600 shrink-0 mt-0.5"></i> <strong>Tudo do pacote Essencial</strong></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-purple-600 shrink-0 mt-0.5"></i> Guia de Estilo completo (Brandbook em PDF) com regras de uso</li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-purple-600 shrink-0 mt-0.5"></i> <strong>6 templates editáveis no Canva</strong> (avisos, leis, eventos, stories, doação/Pix e capa de Reels)</li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-purple-600 shrink-0 mt-0.5"></i> Papelaria digital: cabeçalho oficial para ofícios/documentos (Prefeitura/Câmara)</li>
+            </ul>
+          </div>
+        </button>
+
+        <!-- Option 3: Completo 2027 -->
+        <button type="button" data-plan="completo" class="plan-card text-left glass-card rounded-2xl p-5 flex flex-col justify-between gap-5 transition-all hover:border-purple-400 focus:outline-none">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-700">Opção 3</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-purple-50 text-purple-700">Lançamento 2027</span>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Institucional + Lançamento</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Pacote completo para estrear a nova fase com impacto</p>
+            </div>
+            <div class="pt-1">
+              <span class="text-[11px] text-slate-400 line-through block">Tabela comercial: R$ 3.200</span>
+              <span class="js-p3-val text-2xl font-bold text-slate-900">R$ 1.350</span>
+            </div>
+            <ul class="text-xs text-slate-600 space-y-2 pt-2 border-t border-slate-100">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-purple-600 shrink-0 mt-0.5"></i> <strong>Tudo do Institucional Completo</strong></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-purple-600 shrink-0 mt-0.5"></i> Guia de interface para o site (botões, banners e hierarquia para o dev)</li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-purple-600 shrink-0 mt-0.5"></i> 1 vídeo curto animado (Reel de apresentação da nova marca)</li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-purple-600 shrink-0 mt-0.5"></i> 5 artes prontas de anúncio da nova identidade para o Instagram</li>
+            </ul>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Interactive Checkout / Summary & Acceptance -->
+    <section id="fechamento" class="glass-card rounded-3xl p-6 sm:p-8 border-purple-200">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Left: Selection & Notes -->
+        <div class="lg:col-span-7 space-y-5">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-purple-700">Resumo e Aprovação</span>
+            <h2 class="text-xl font-bold text-slate-900 mt-0.5">Escolha a opção ideal para a ONG MUV</h2>
+            <p class="text-xs text-slate-600 mt-1">
+              Os valores já contemplam condição especial de apoio à causa. Se precisarem ajustar algum item ou combinar outra forma de parcelamento com a diretoria, basta escrever abaixo.
+            </p>
+          </div>
+
+          <div class="rounded-xl border-2 border-purple-600 bg-purple-50/40 p-4 flex items-center justify-between gap-4">
+            <div>
+              <p id="selected-plan-title" class="text-sm font-semibold text-slate-900">Institucional Completo</p>
+              <p id="selected-plan-meta" class="text-xs text-slate-600">Logo + Brandbook PDF + 6 Templates Canva + Cabeçalho de Ofício · Entrega 23/12</p>
+            </div>
+            <span id="selected-plan-total" class="text-base font-bold text-slate-900 shrink-0">R$ 950</span>
+          </div>
+
+          <!-- Quick Switcher Pills -->
+          <div class="space-y-2">
+            <span class="block text-xs font-medium text-slate-700">Alternar opção:</span>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-plan-btn="essencial" class="plan-pill py-2 px-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors">Essencial</button>
+              <button type="button" data-plan-btn="institucional" class="plan-pill py-2 px-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors">Institucional</button>
+              <button type="button" data-plan-btn="completo" class="plan-pill py-2 px-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors">Lançamento 2027</button>
+            </div>
+          </div>
+
+          <!-- Optional Note -->
+          <div>
+            <label for="client-note" class="block text-xs font-medium text-slate-700 mb-1.5">Observação ou dúvida da diretoria (opcional)</label>
+            <input id="client-note" type="text" placeholder="Ex: Gostamos muito da Opção 2, vamos aprovar com o grupo hoje" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-600" />
+          </div>
+        </div>
+
+        <!-- Right: Financial Breakdown & CTA -->
+        <div class="lg:col-span-5 rounded-2xl bg-slate-900 text-white p-6 flex flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Investimento Social</span>
+              <span class="text-xs text-purple-300 font-medium">Entrega até 23/12</span>
+            </div>
+
+            <div class="space-y-2 text-sm">
+              <div class="flex items-center justify-between">
+                <span id="calc-plan-name" class="text-slate-300">Pacote Institucional Completo</span>
+                <span id="calc-table-price" class="text-xs text-slate-500 line-through">R$ 2.200</span>
+              </div>
+              <div class="flex items-center justify-between text-xs text-purple-300">
+                <span>Desconto Apoio Social ONG</span>
+                <span id="calc-discount-val">- R$ 1.250</span>
+              </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-slate-400">Valor final para a MUV</span>
+                <span id="calc-grand-total" class="text-2xl font-bold text-white">R$ 950</span>
+              </div>
+              <div class="rounded-xl bg-purple-500/15 border border-purple-500/30 p-3 space-y-1">
+                <div class="flex items-center justify-between text-xs">
+                  <span id="calc-entry-label" class="text-purple-200 font-medium">Entrada via Pix (50%) para iniciar</span>
+                  <span id="calc-entry-val" class="text-sm font-bold text-purple-300">R$ 475</span>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-slate-300">
+                  <span>Saldo na entrega final (23/12)</span>
+                  <span id="calc-balance-val" class="font-medium">R$ 475</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="pix-box" class="rounded-xl bg-slate-800/90 border border-slate-700 p-3 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="text-[10px] uppercase tracking-wider text-slate-400 block">Chave Pix</span>
+                <span id="pix-key-display" class="text-xs font-mono text-white truncate block">pledgepix@outlook.com</span>
+              </div>
+              <button id="btn-copy-pix" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-medium text-white shrink-0 transition-colors">
+                Copiar
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 no-print">
+            <a id="btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-semibold text-sm transition-colors">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              Aprovar ou tirar dúvidas no WhatsApp
+            </a>
+            <button id="btn-copy-summary" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs transition-colors">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              Copiar resumo para enviar à diretoria
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 pb-6 text-xs text-slate-500">
+      <p>Pledge Business Consulting · Campinas/SP · +55 (19) 98181-9846</p>
+      <div class="flex items-center gap-4 no-print">
+        <span>Proposta preparada com carinho para a ONG MUV</span>
+        <button id="btn-open-studio" type="button" class="text-slate-400 hover:text-slate-700 underline decoration-dotted">
+          Modo produtor
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-lg">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-purple-400"></i>
+    <span id="toast-msg">Copiado!</span>
+  </div>
+
+  <script>
+    (function () {
+      const state = {
+        selectedPlan: 'institucional',
+        selectedTheme: 'lilas',
+        entryPct: 50,
+        pixKey: 'pledgepix@outlook.com',
+        whatsappPhone: '5519981819846',
+        plans: {
+          essencial: {
+            title: 'Essencial',
+            meta: 'Redesign da Logo + SVG/PNG + Paleta e Fontes para o Site + Avatar/Favicon · Entrega 23/12',
+            table: 1400,
+            price: 650
+          },
+          institucional: {
+            title: 'Institucional Completo',
+            meta: 'Logo + Brandbook PDF + 6 Templates Canva + Cabeçalho de Ofício · Entrega 23/12',
+            table: 2200,
+            price: 950
+          },
+          completo: {
+            title: 'Institucional + Lançamento 2027',
+            meta: 'Tudo do Institucional + Guia UI do Site + Reel de Lançamento + 5 Artes · Entrega 23/12',
+            table: 3200,
+            price: 1350
+          }
+        }
+      };
+
+      const themes = {
+        lilas: {
+          badge: 'Acolhimento',
+          gradient: 'linear-gradient(135deg, #4C1D95 0%, #7C3AED 100%)',
+          s1: '#5B21B6',
+          s2: '#9333EA',
+          s3: '#F3E8FF',
+          hex: '#5B21B6 · #9333EA'
+        },
+        magenta: {
+          badge: 'Força & Voz',
+          gradient: 'linear-gradient(135deg, #6B21A8 0%, #DB2777 100%)',
+          s1: '#6B21A8',
+          s2: '#DB2777',
+          s3: '#FCE7F3',
+          hex: '#6B21A8 · #DB2777'
+        },
+        solene: {
+          badge: 'Institucional',
+          gradient: 'linear-gradient(135deg, #1E1B4B 0%, #581C87 100%)',
+          s1: '#1E1B4B',
+          s2: '#581C87',
+          s3: '#EDE9FE',
+          hex: '#1E1B4B · #581C87'
+        }
+      };
+
+      const els = {
+        studioPanel: document.getElementById('studio-panel'),
+        btnOpenStudio: document.getElementById('btn-open-studio'),
+        btnCloseStudio: document.getElementById('btn-close-studio'),
+        btnPrint: document.getElementById('btn-print'),
+        inputP1: document.getElementById('input-p1'),
+        inputP2: document.getElementById('input-p2'),
+        inputP3: document.getElementById('input-p3'),
+        inputEntryPct: document.getElementById('input-entry-pct'),
+        inputPixKey: document.getElementById('input-pix-key'),
+        previewCanvas: document.getElementById('preview-canvas'),
+        previewMoodBadge: document.getElementById('preview-mood-badge'),
+        swatch1: document.getElementById('swatch-1'),
+        swatch2: document.getElementById('swatch-2'),
+        swatch3: document.getElementById('swatch-3'),
+        swatchHex: document.getElementById('swatch-hex'),
+        selectedPlanTitle: document.getElementById('selected-plan-title'),
+        selectedPlanMeta: document.getElementById('selected-plan-meta'),
+        selectedPlanTotal: document.getElementById('selected-plan-total'),
+        calcPlanName: document.getElementById('calc-plan-name'),
+        calcTablePrice: document.getElementById('calc-table-price'),
+        calcDiscountVal: document.getElementById('calc-discount-val'),
+        calcGrandTotal: document.getElementById('calc-grand-total'),
+        calcEntryLabel: document.getElementById('calc-entry-label'),
+        calcEntryVal: document.getElementById('calc-entry-val'),
+        calcBalanceVal: document.getElementById('calc-balance-val'),
+        pixBox: document.getElementById('pix-box'),
+        pixKeyDisplay: document.getElementById('pix-key-display'),
+        btnCopyPix: document.getElementById('btn-copy-pix'),
+        btnWhatsapp: document.getElementById('btn-whatsapp'),
+        btnCopySummary: document.getElementById('btn-copy-summary'),
+        clientNote: document.getElementById('client-note'),
+        toast: document.getElementById('toast'),
+        toastMsg: document.getElementById('toast-msg')
+      };
+
+      const planCards = Array.from(document.querySelectorAll('.plan-card'));
+      const planPills = Array.from(document.querySelectorAll('.plan-pill'));
+      const themeBtns = Array.from(document.querySelectorAll('.theme-btn'));
+
+      function formatBRL(value) {
+        const num = Math.round(Number(value) || 0);
+        return 'R$ ' + num.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+      }
+
+      function showToast(message) {
+        els.toastMsg.textContent = message;
+        els.toast.classList.remove('hidden');
+        els.toast.classList.add('flex');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          els.toast.classList.add('hidden');
+          els.toast.classList.remove('flex');
+        }, 2600);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (e) {
+          showToast('Não foi possível copiar automaticamente.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function buildSummaryText() {
+        const plan = state.plans[state.selectedPlan];
+        const entry = Math.round(plan.price * (state.entryPct / 100));
+        const balance = Math.max(0, plan.price - entry);
+        const themeName = themes[state.selectedTheme].badge;
+        const note = els.clientNote.value.trim();
+
+        const lines = [
+          'Olá Felipe! Aqui é da ONG MUV (Cataguases). Analisamos a proposta de Identidade Visual:',
+          '',
+          `- Opção selecionada: ${plan.title} (${formatBRL(plan.price)})`,
+          `- Direção de paleta preferida na prévia: ${themeName}`,
+          `- Entrada via Pix (${state.entryPct}%): ${formatBRL(entry)}`,
+          `- Saldo na entrega (23/12): ${formatBRL(balance)}`
+        ];
+
+        if (note) {
+          lines.push('');
+          lines.push(`Obs: ${note}`);
+        } else {
+          lines.push('');
+          lines.push('Podemos alinhar os próximos passos para começarmos!');
+        }
+
+        return lines.join('\n');
+      }
+
+      function renderTheme() {
+        const t = themes[state.selectedTheme];
+        els.previewCanvas.style.background = t.gradient;
+        els.previewMoodBadge.textContent = t.badge;
+        els.swatch1.style.background = t.s1;
+        els.swatch2.style.background = t.s2;
+        els.swatch3.style.background = t.s3;
+        els.swatchHex.textContent = t.hex;
+
+        themeBtns.forEach(btn => {
+          const active = btn.getAttribute('data-theme') === state.selectedTheme;
+          btn.className = active
+            ? 'theme-btn px-2 py-1.5 rounded-lg text-[10px] font-semibold bg-purple-600 text-white transition-colors'
+            : 'theme-btn px-2 py-1.5 rounded-lg text-[10px] font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors';
+        });
+      }
+
+      function render() {
+        document.querySelectorAll('.js-p1-val').forEach(el => el.textContent = formatBRL(state.plans.essencial.price));
+        document.querySelectorAll('.js-p2-val').forEach(el => el.textContent = formatBRL(state.plans.institucional.price));
+        document.querySelectorAll('.js-p3-val').forEach(el => el.textContent = formatBRL(state.plans.completo.price));
+
+        const plan = state.plans[state.selectedPlan];
+        const discount = Math.max(0, plan.table - plan.price);
+        const entry = Math.round(plan.price * (state.entryPct / 100));
+        const balance = Math.max(0, plan.price - entry);
+
+        els.selectedPlanTitle.textContent = plan.title;
+        els.selectedPlanMeta.textContent = plan.meta;
+        els.selectedPlanTotal.textContent = formatBRL(plan.price);
+
+        els.calcPlanName.textContent = `Pacote ${plan.title}`;
+        els.calcTablePrice.textContent = formatBRL(plan.table);
+        els.calcDiscountVal.textContent = `- ${formatBRL(discount)}`;
+        els.calcGrandTotal.textContent = formatBRL(plan.price);
+        els.calcEntryLabel.textContent = `Entrada via Pix (${state.entryPct}%) para iniciar`;
+        els.calcEntryVal.textContent = formatBRL(entry);
+        els.calcBalanceVal.textContent = formatBRL(balance);
+
+        planCards.forEach(card => {
+          const active = card.getAttribute('data-plan') === state.selectedPlan;
+          card.classList.toggle('border-purple-600', active);
+          card.classList.toggle('ring-2', active);
+          card.classList.toggle('ring-purple-500/25', active);
+          card.classList.toggle('bg-purple-50/30', active);
+        });
+
+        planPills.forEach(pill => {
+          const active = pill.getAttribute('data-plan-btn') === state.selectedPlan;
+          pill.className = active
+            ? 'plan-pill py-2 px-2 rounded-lg border-2 border-purple-700 bg-purple-700 text-xs font-semibold text-white transition-colors'
+            : 'plan-pill py-2 px-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors';
+        });
+
+        if (state.pixKey.trim()) {
+          els.pixBox.classList.remove('hidden');
+          els.pixKeyDisplay.textContent = state.pixKey.trim();
+        } else {
+          els.pixBox.classList.add('hidden');
+        }
+
+        renderTheme();
+        els.btnWhatsapp.href = `https://wa.me/${state.whatsappPhone}?text=${encodeURIComponent(buildSummaryText())}`;
+      }
+
+      // Event Listeners
+      planCards.forEach(card => {
+        card.addEventListener('click', () => {
+          state.selectedPlan = card.getAttribute('data-plan');
+          render();
+        });
+      });
+
+      planPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          state.selectedPlan = pill.getAttribute('data-plan-btn');
+          render();
+        });
+      });
+
+      themeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedTheme = btn.getAttribute('data-theme');
+          render();
+        });
+      });
+
+      els.clientNote.addEventListener('input', render);
+
+      els.btnCopySummary.addEventListener('click', () => {
+        copyText(buildSummaryText(), 'Resumo copiado para enviar à diretoria!');
+      });
+
+      els.btnCopyPix.addEventListener('click', () => {
+        if (state.pixKey.trim()) {
+          copyText(state.pixKey.trim(), 'Chave Pix copiada!');
+        }
+      });
+
+      els.btnPrint.addEventListener('click', () => {
+        window.print();
+      });
+
+      els.btnOpenStudio.addEventListener('click', () => {
+        els.studioPanel.classList.toggle('hidden');
+        if (!els.studioPanel.classList.contains('hidden')) {
+          els.studioPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      els.btnCloseStudio.addEventListener('click', () => {
+        els.studioPanel.classList.add('hidden');
+      });
+
+      els.inputP1.addEventListener('input', () => { state.plans.essencial.price = Math.max(0, Number(els.inputP1.value) || 0); render(); });
+      els.inputP2.addEventListener('input', () => { state.plans.institucional.price = Math.max(0, Number(els.inputP2.value) || 0); render(); });
+      els.inputP3.addEventListener('input', () => { state.plans.completo.price = Math.max(0, Number(els.inputP3.value) || 0); render(); });
+      els.inputEntryPct.addEventListener('input', () => {
+        state.entryPct = Math.min(100, Math.max(10, Number(els.inputEntryPct.value) || 50));
+        render();
+      });
+      els.inputPixKey.addEventListener('input', () => { state.pixKey = els.inputPixKey.value; render(); });
+
+      // URL param check (?studio=1)
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('studio') === '1') {
+          els.studioPanel.classList.remove('hidden');
+        }
+      } catch (e) {}
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>
